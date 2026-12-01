@@ -3,6 +3,8 @@ from tkinter import ttk, messagebox
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from modelos import Categoria, Equipo, Session, iniciar_bd
+from vistas import crear_pestanas_restantes
+
 
 
 def iniciar_interfaz():
@@ -10,7 +12,8 @@ def iniciar_interfaz():
 
     ventana = tk.Tk()
     ventana.title("Sistema de Arriendos")
-    ventana.geometry("900x600")
+
+    ventana.geometry("1000x700")
 
     pestanas = ttk.Notebook(ventana)
     pestanas.pack(fill="both", expand=True, padx=10, pady=10)
@@ -323,8 +326,11 @@ def iniciar_interfaz():
     tabla.bind("<<TreeviewSelect>>", seleccionar_categoria)
 
     cargar_categorias()
+
+    crear_pestanas_restantes(pestanas)
     ventana.mainloop()
 
 
 if __name__ == "__main__":
     iniciar_interfaz()
+
